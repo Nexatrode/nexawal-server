@@ -1,0 +1,6 @@
+.build/
+data/
+.swiftpm/
+.DS_Store
+.env
+.env.*

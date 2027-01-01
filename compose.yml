@@ -1,0 +1,21 @@
+services:
+  nexawal-rates:
+    image: nexawal-rates:local
+    build: .
+    environment:
+      PORT: "8080"
+      RATE_SNAPSHOT_PATH: /data/rates.json
+    volumes:
+      - rates_data:/data
+    ports:
+      # Publish on the local machine by default.
+      - "${RATES_BIND_IP:-127.0.0.1}:8083:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  rates_data:

@@ -1,0 +1,16 @@
+name: Test rates service
+
+# Run explicitly before releases; avoid automatic Actions usage on pushes/PRs.
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    container: swift:6.3-noble@sha256:cd45c27b3abc42310c33cfaf3008b18156cbdc9187834c9617e8f43a26d2675c
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Swift tests
+        run: swift test --jobs 2
+      - name: Actual server startup and shutdown
+        run: bash Scripts/test-shutdown.sh
